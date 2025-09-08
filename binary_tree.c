@@ -2,7 +2,7 @@
 #include <string.h>
 #include <ctype.h>
 
-char input[999];
+char input[1000];
 int i = 0;
 int len = 0;
 int is_binary = 1;
@@ -20,8 +20,6 @@ char check() {
 }
 
 char next() {
-
-
 	space();
 	if (i >= len)
 		return '\0';
@@ -32,8 +30,8 @@ int tree_par() {
 	char node;
 	int count_child = 0;
 	int result = 0;
-
 	char c = check();
+
 	if (c == '\0')
 		return 0;
 
@@ -67,8 +65,8 @@ int tree_par() {
 		else if (isalpha(check())) {
 			while (check() != ')' && check() != '\0' && check() != '(' && isalpha(check())) {
 				next();
-				count_child++;
 			}
+			count_child++;
 		}
 		else
 			return -1;
@@ -128,4 +126,4 @@ int main() {
 		printf("ERROR\n");
 
 	return 0;
-}
+} 
